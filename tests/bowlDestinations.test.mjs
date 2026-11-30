@@ -87,3 +87,21 @@ test("campus CFP first-round games never inherit another bowl organizer's guide"
   assert.equal(usesBowlHostGuide(null, { notes: "College Football Playoff First Round Game · Dec 18, 2026 · Amon G. Carter Stadium" }), false);
   assert.equal(usesBowlHostGuide({ seasonType: "postseason", eventName: "Armed Forces Bowl", venueId: 3616 }), true);
 });
+
+test("all mapped bowl-host venues provide city recommendations to non-bowl trips", () => {
+  for (const destination of bowlDestinations) {
+    for (const venueId of destination.destinationVenueIds) {
+      const picks = getDestinationPicks(venueId, { hostDestination: true });
+      assert.equal(picks.destinationId, destination.destinationId);
+      assert.ok(picks.entries.length >= 3);
+      assert.ok(picks.entries.every(entry => entry.category !== "Game day"));
+      const partner = recommendationFallback({ isHouseAd: true }, venueId, 0, "Trip HQ", { hostDestination: true });
+      assert.equal(partner.isEditorial, true);
+    }
+  }
+  const arlington = getRecommendationPartners(3687, [], "Game Weekend", { hostDestination: true });
+  assert.ok(arlington.some(partner => partner.businessName === "Texas Live!"));
+  assert.equal(getDestinationPicks(999999, { hostDestination: true }), null);
+  const sponsor = { businessName: "Existing sponsor" };
+  assert.equal(recommendationFallback(sponsor, 3687, 0, "Game Weekend", { hostDestination: true }), sponsor);
+});

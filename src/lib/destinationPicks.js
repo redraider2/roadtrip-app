@@ -6,8 +6,13 @@ import { partnerMatchesDestination } from "./destinationAdvertising.js";
 
 // Match the actual destination venue, never the fan's selected team or a city substring.
 export function getDestinationPicks(venueId, options = {}) {
-  const bowl = options.postseason ? getBowlDestination(venueId) : null;
-  if (bowl) return { ...bowl, entries: getBowlGuidePicks(bowl) };
+  const bowl = (options.postseason || options.hostDestination) ? getBowlDestination(venueId) : null;
+  if (bowl) return {
+    ...bowl,
+    // Dining, stays, and attractions belong to the destination. Bowl-specific
+    // Game Day resources belong only to an actual bowl/CFP game.
+    entries: getBowlGuidePicks(bowl).filter(entry => options.postseason || categoryGroup(entry.category) !== "gameday"),
+  };
   const destination = content.destinations.find((item) => partnerMatchesDestination(item, venueId));
   if (!destination) return null;
   return {

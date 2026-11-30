@@ -2,6 +2,8 @@
 
 Adds a separate Bowls & CFP catalog under Explore Destinations and a guide link in the game picker. The 37 guides cover the announced 2026–27 bowl host venues, including the seven neutral CFP sites. Campus first-round playoff games continue using the existing college-town coverage.
 
+City guides and local recommendations are available to every trip at a mapped host venue, including regular-season neutral-site games such as Utah–Texas Tech at AT&T Stadium. Availability follows the venue ID rather than the game's postseason classification. These trips use a generic Destination Guide label and local recommendations; they do not inherit a different bowl/CFP organizer's arrival or entry instructions. Actual bowl/CFP games retain their event resources, while campus first-round games retain campus game-day guidance.
+
 Each host guide includes arrival and entry planning, links to the venue or event organizer, local dining/stay/activity recommendations, and visitor information. Trip HQ links to the full guide; Game Weekend displays it; Game Day uses event/venue resources instead of regular-season campus rules. The existing paid-partner selection remains ahead of editorial fallback recommendations.
 
 ## Source and identity rules
