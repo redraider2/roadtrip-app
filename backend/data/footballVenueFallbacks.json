@@ -1,0 +1,340 @@
+{
+  "provider": "College Football Data",
+  "retrievedOn": "2026-11-30",
+  "source": "https://api.collegefootballdata.com/venues",
+  "venues": [
+    {
+      "id": 5455,
+      "name": "Ford Center At The Star",
+      "city": "Frisco",
+      "state": "TX",
+      "capacity": null,
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": 5348,
+      "name": "Mercedes-Benz Stadium",
+      "city": "Atlanta",
+      "state": "GA",
+      "capacity": 75000,
+      "latitude": 33.755578,
+      "longitude": -84.400881
+    },
+    {
+      "id": 3689,
+      "name": "Cramton Bowl",
+      "city": "Montgomery",
+      "state": "AL",
+      "capacity": 25000,
+      "latitude": 32.37949,
+      "longitude": -86.293002
+    },
+    {
+      "id": 4013,
+      "name": "Camping World Stadium",
+      "city": "Orlando",
+      "state": "FL",
+      "capacity": 65000,
+      "latitude": 28.539167,
+      "longitude": -81.402778
+    },
+    {
+      "id": 3628,
+      "name": "Bank of America Stadium",
+      "city": "Charlotte",
+      "state": "NC",
+      "capacity": 73778,
+      "latitude": 35.225833,
+      "longitude": -80.852778
+    },
+    {
+      "id": 3687,
+      "name": "AT&T Stadium",
+      "city": "Arlington",
+      "state": "TX",
+      "capacity": 100000,
+      "latitude": 32.747778,
+      "longitude": -97.092778
+    },
+    {
+      "id": 4245,
+      "name": "Fenway Park",
+      "city": "Boston",
+      "state": "MA",
+      "capacity": 38073,
+      "latitude": 42.346389,
+      "longitude": -71.0975
+    },
+    {
+      "id": 3766,
+      "name": "Independence Stadium",
+      "city": "Shreveport",
+      "state": "LA",
+      "capacity": 52000,
+      "latitude": 32.475556,
+      "longitude": -93.791944
+    },
+    {
+      "id": 3493,
+      "name": "Caesars Superdome",
+      "city": "New Orleans",
+      "state": "LA",
+      "capacity": 73000,
+      "latitude": 29.950833,
+      "longitude": -90.081111
+    },
+    {
+      "id": 3839,
+      "name": "MetLife Stadium",
+      "city": "East Rutherford",
+      "state": "NJ",
+      "capacity": 82500,
+      "latitude": 40.813611,
+      "longitude": -74.074444
+    },
+    {
+      "id": 3891,
+      "name": "NRG Stadium",
+      "city": "Houston",
+      "state": "TX",
+      "capacity": 71995,
+      "latitude": 29.684722,
+      "longitude": -95.410833
+    },
+    {
+      "id": 3810,
+      "name": "Nissan Stadium",
+      "city": "Nashville",
+      "state": "TN",
+      "capacity": 69143,
+      "latitude": 36.166479,
+      "longitude": -86.7712898
+    },
+    {
+      "id": 4102,
+      "name": "Yankee Stadium",
+      "city": "New York",
+      "state": "NY",
+      "capacity": 54251,
+      "latitude": 40.829167,
+      "longitude": -73.926389
+    },
+    {
+      "id": 3712,
+      "name": "EverBank Stadium",
+      "city": "Jacksonville",
+      "state": "FL",
+      "capacity": 67858,
+      "latitude": 30.323889,
+      "longitude": -81.6375
+    },
+    {
+      "id": 3970,
+      "name": "State Farm Stadium",
+      "city": "Glendale",
+      "state": "AZ",
+      "capacity": 65000,
+      "latitude": 33.527607,
+      "longitude": -112.262559
+    },
+    {
+      "id": 6526,
+      "name": "Hancock Whitney Stadium",
+      "city": "Mobile",
+      "state": "AL",
+      "capacity": 25450,
+      "latitude": 30.696904,
+      "longitude": -88.192013
+    },
+    {
+      "id": 3619,
+      "name": "Arizona Stadium",
+      "city": "Tucson",
+      "state": "AZ",
+      "capacity": 50782,
+      "latitude": 32.2288054,
+      "longitude": -110.9488677
+    },
+    {
+      "id": 3653,
+      "name": "Albertsons Stadium",
+      "city": "Boise",
+      "state": "ID",
+      "capacity": 36387,
+      "latitude": 43.6028839,
+      "longitude": -116.1958882
+    },
+    {
+      "id": 3715,
+      "name": "FAU Stadium",
+      "city": "Boca Raton",
+      "state": "FL",
+      "capacity": 29419,
+      "latitude": 26.3763763,
+      "longitude": -80.1015759
+    },
+    {
+      "id": 7220,
+      "name": "Clarence T.C. Ching Athletics Complex",
+      "city": "Honolulu",
+      "state": "HI",
+      "capacity": 15194,
+      "latitude": 21.294294,
+      "longitude": -157.819338
+    },
+    {
+      "id": 3948,
+      "name": "Hard Rock Stadium",
+      "city": "Miami Gardens",
+      "state": "FL",
+      "capacity": 64767,
+      "latitude": 25.9579665,
+      "longitude": -80.2388604
+    },
+    {
+      "id": 3852,
+      "name": "Navy-Marine Corps Memorial Stadium",
+      "city": "Annapolis",
+      "state": "MD",
+      "capacity": 34000,
+      "latitude": 38.9846985,
+      "longitude": -76.5076335
+    },
+    {
+      "id": 3735,
+      "name": "Gerald J. Ford Stadium",
+      "city": "University Park",
+      "state": "TX",
+      "capacity": 32000,
+      "latitude": 32.8377223,
+      "longitude": -96.7827859
+    },
+    {
+      "id": 3971,
+      "name": "University Stadium (NM)",
+      "city": "Albuquerque",
+      "state": "NM",
+      "capacity": 39224,
+      "latitude": 35.0669479,
+      "longitude": -106.6283225
+    },
+    {
+      "id": 3886,
+      "name": "Raymond James Stadium",
+      "city": "Tampa",
+      "state": "FL",
+      "capacity": 65828,
+      "latitude": 27.9758691,
+      "longitude": -82.5033344
+    },
+    {
+      "id": 6501,
+      "name": "Allegiant Stadium",
+      "city": "Las Vegas",
+      "state": "NV",
+      "capacity": 65000,
+      "latitude": 36.09075,
+      "longitude": -115.183722
+    },
+    {
+      "id": 3616,
+      "name": "Amon G. Carter Stadium",
+      "city": "Fort Worth",
+      "state": "TX",
+      "capacity": 46000,
+      "latitude": 32.7096604,
+      "longitude": -97.3680835
+    },
+    {
+      "id": 7221,
+      "name": "Protective Stadium",
+      "city": "Birmingham",
+      "state": "AL",
+      "capacity": 45000,
+      "latitude": 33.5206824,
+      "longitude": -86.8024326
+    },
+    {
+      "id": 3784,
+      "name": "Jones AT&T Stadium",
+      "city": "Lubbock",
+      "state": "TX",
+      "capacity": 60454,
+      "latitude": 33.5910518,
+      "longitude": -101.8728824
+    },
+    {
+      "id": 1056,
+      "name": "Rose Bowl",
+      "city": "Pasadena",
+      "state": "CA",
+      "capacity": 88565,
+      "latitude": 34.1613284,
+      "longitude": -118.1676462
+    },
+    {
+      "id": 3604,
+      "name": "Alamodome",
+      "city": "San Antonio",
+      "state": "TX",
+      "capacity": 36582,
+      "latitude": 29.4169834,
+      "longitude": -98.4788143
+    },
+    {
+      "id": 7311,
+      "name": "Snapdragon Stadium",
+      "city": "San Diego",
+      "state": "CA",
+      "capacity": 35000,
+      "latitude": 32.784444,
+      "longitude": -117.122833
+    },
+    {
+      "id": 3652,
+      "name": "FBC Mortgage Stadium",
+      "city": "Orlando",
+      "state": "FL",
+      "capacity": 44206,
+      "latitude": 28.6079765,
+      "longitude": -81.1927233
+    },
+    {
+      "id": 3946,
+      "name": "Sun Bowl",
+      "city": "El Paso",
+      "state": "TX",
+      "capacity": 51500,
+      "latitude": 31.7733353,
+      "longitude": -106.507957
+    },
+    {
+      "id": 3805,
+      "name": "Simmons Bank Liberty Stadium",
+      "city": "Memphis",
+      "state": "TN",
+      "capacity": 58325,
+      "latitude": 35.1209429,
+      "longitude": -89.977147
+    },
+    {
+      "id": 3947,
+      "name": "Mountain America Stadium",
+      "city": "Tempe",
+      "state": "AZ",
+      "capacity": 65870,
+      "latitude": 33.4264471,
+      "longitude": -111.9325005
+    },
+    {
+      "id": 3654,
+      "name": "Brooks Stadium (SC)",
+      "city": "Conway",
+      "state": "SC",
+      "capacity": 21000,
+      "latitude": 33.7928506,
+      "longitude": -79.0166946
+    }
+  ]
+}
