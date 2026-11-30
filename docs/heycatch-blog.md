@@ -60,3 +60,7 @@ Fixtures are test data only and are never published as real articles.
 The root package pins Node 24 for the sanitizer’s ESM parser dependency. The
 build emits the base sitemap as `site-sitemap.xml`, leaving `/sitemap.xml`
 free for the live blog sitemap rewrite (static files take precedence on Vercel).
+
+The API entry imports a build-generated ESM bundle in `.blog-runtime/`. This
+avoids Vercel instrumentation requiring an ESM parser from CommonJS. The
+production build checks startup with Node’s require-ESM support disabled.

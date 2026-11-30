@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { load } from 'cheerio';
 import { createHeyCatchClient, ArticleNotFound, BlogAccessRevoked } from '../lib/heycatch.mjs';
 import { articleContent, renderArticle, renderIndex, renderSitemap } from '../lib/blog-render.mjs';
-import { createBlogHandler } from '../api/blog.js';
+import { createBlogHandler } from '../lib/blog-handler.mjs';
 import { PUBLIC_PAGES } from '../src/screens/publicPages.js';
 
 const fixture = { slug: 'away-weekend', title: 'Plan an away weekend', published: '2026-11-30',

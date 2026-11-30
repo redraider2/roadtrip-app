@@ -1,6 +1,6 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
-import blogHandler from "./api/blog.js";
+import blogHandler from "./lib/blog-handler.mjs";
 import { generateSitemap } from "./scripts/generate-sitemap.mjs";
 import { PUBLIC_PAGES } from "./src/screens/publicPages.js";
 import { structuredDataScript } from "./src/screens/siteStructuredData.js";
