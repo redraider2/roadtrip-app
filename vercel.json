@@ -47,7 +47,7 @@
   ],
   "functions": {
     "api/blog.js": {
-      "includeFiles": "dist/sitemap.xml"
+      "includeFiles": "dist/site-sitemap.xml"
     }
   }
 }

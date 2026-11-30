@@ -23,7 +23,7 @@ export function createBlogHandler(client = heycatch) {
       body = JSON.stringify({ hasArticles: articles.length > 0 });
     } else if (view === 'sitemap') {
       res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-      const existingSitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8').catch(() => null);
+      const existingSitemap = await readFile(new URL('../dist/site-sitemap.xml', import.meta.url), 'utf8').catch(() => null);
       body = renderSitemap(await client.list().catch(() => []), existingSitemap);
     } else {
       res.setHeader('Content-Type', 'text/html; charset=utf-8');

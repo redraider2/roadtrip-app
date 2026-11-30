@@ -35,7 +35,7 @@ export default defineConfig(({ mode }) => {
     apply: "build",
     async generateBundle() {
       const { sitemap } = await generateSitemap();
-      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap });
+      this.emitFile({ type: "asset", fileName: "site-sitemap.xml", source: sitemap });
     },
   }, {
     name: "linked-information-pages",

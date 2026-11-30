@@ -45,7 +45,7 @@ HTML source, canonical, metadata, table of contents and sitemap inclusion.
 The runtime sitemap extends the existing build-generated sitemap, preserving
 its public pages, real modification dates, and revision comment, and adds the
 blog index and every published post. Existing robots.txt and security headers
-are preserved. The Vercel function bundles `dist/sitemap.xml` for this purpose.
+are preserved. The Vercel function bundles `dist/site-sitemap.xml` for this purpose.
 
 Once the production routes work, return to HeyCatch and click “I've done it”.
 Do not mark it complete based only on a local preview.
@@ -56,3 +56,7 @@ Do not mark it complete based only on a local preview.
 requests, sanitization, table-of-contents placement, metadata, RTL, safe
 JSON-LD, rate limits, empty/error states and real HTTP status codes.
 Fixtures are test data only and are never published as real articles.
+
+The root package pins Node 24 for the sanitizer’s ESM parser dependency. The
+build emits the base sitemap as `site-sitemap.xml`, leaving `/sitemap.xml`
+free for the live blog sitemap rewrite (static files take precedence on Vercel).
