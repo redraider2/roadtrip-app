@@ -77,7 +77,10 @@ test("standalone content retains one H1, unique canonical metadata, and function
     assert.equal([...page.html.matchAll(/<h1\b/g)].length, 1, page.path);
     assert.ok(page.html.includes(`rel="canonical" href="${SITE_ORIGIN}${page.path}"`));
     assert.ok(page.description.length >= 110 && page.description.length <= 160, page.path);
-    assert.ok(!/<script\b(?![^>]*type="application\/ld\+json")/.test(page.html), "Information documents only need non-executable structured data");
+    const executableScripts = [...page.html.matchAll(/<script\b(?![^>]*type="application\/ld\+json")([^>]*)>([\s\S]*?)<\/script>/g)];
+    assert.equal(executableScripts.length, 1, 'Only the optional blog-navigation enhancement is executable');
+    assert.match(executableScripts[0][1], /src="\/blog-navigation\.js" defer/);
+    assert.equal(executableScripts[0][2], '', 'No inline executable code');
   }
   assert.match(documents.get("/faq.html"), /<details[^>]*class="home-faq-item"/);
   assert.ok(documents.get("/sample-trip.html").includes('href="/#/choose-team"'));

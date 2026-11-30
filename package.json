@@ -23,7 +23,9 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-leaflet": "^5.0.0",
-    "@heycatch/sdk": "latest"
+    "@heycatch/sdk": "latest",
+    "cheerio": "^1.2.0",
+    "sanitize-html": "^2.18.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

@@ -60,6 +60,7 @@ ${structuredDataScript(page)}
 <meta name="twitter:image:alt" content="Kickoff Miles — The College Football Roadtrip Planner">
 <link rel="icon" type="image/png" href="${base}kickoff-miles-logo.png">
 ${stylesheets.map((file) => `<link rel="stylesheet" href="${base}${file}">`).join("\n")}
+<script src="${base}blog-navigation.js" defer></script>
 </head><body><div class="page is-home">${render(Background)}
 <main class="app is-home">${render(Header)}
 ${render(Breadcrumbs, { page })}
