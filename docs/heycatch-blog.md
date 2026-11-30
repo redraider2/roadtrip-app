@@ -8,6 +8,10 @@ render complete HTML with the existing logo, typography, warm-paper journey
 palette and scarlet links. Article content stays in HeyCatch, not the database
 or repository. The existing Render API does not need changes.
 
+The existing static information pages use a small same-origin deferred script
+to show/hide that same link as articles appear. Their content and essential
+navigation continue to work without JavaScript.
+
 ## Configuration and local preview
 
 Set `HEYCATCH_API_KEY` in the existing Vercel project's environment-variable
