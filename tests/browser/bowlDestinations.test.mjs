@@ -14,6 +14,7 @@ try {
     const errors = [];
     const guideRequests = [];
     let campusFirstRound = false;
+    let championship = false;
     page.on("pageerror", error => errors.push(error.message));
     await page.clock.setFixedTime(new Date("2026-11-18T18:00:00Z"));
     await page.route("**/in.heycatch.ai/**", route => route.abort());
@@ -21,11 +22,13 @@ try {
     await page.route("http://localhost:5001/**", route => {
       const url = new URL(route.request().url());
       let data = [];
-      if (url.pathname === "/football/teams") data = ["Texas", "Georgia Tech", "TCU"].map((school, id) => ({ id: id + 1, school, color: "#a34512", logos: [] }));
-      else if (url.pathname === "/football/games") data = [{ id: "fixture", awayTeam: "Texas", homeTeam: campusFirstRound ? "TCU" : "Georgia Tech", neutralSite: !campusFirstRound, seasonType: "postseason", venueId: campusFirstRound ? 3616 : 5348, venue: campusFirstRound ? "Amon G. Carter Stadium" : "Mercedes-Benz Stadium", eventName: campusFirstRound ? "College Football Playoff First Round Game" : "Peach Bowl", playoff: { competition: "cfp", round: campusFirstRound ? "first_round" : "quarterfinal" }, startDate: "2027-01-01T18:00:00Z" }];
+      if (url.pathname === "/football/teams") data = ["Texas", "Georgia Tech", "TCU", "Utah"].map((school, id) => ({ id: id + 1, school, color: "#a34512", logos: [] }));
+      else if (url.pathname === "/football/games") { data = [{ id: "fixture", awayTeam: "Texas", homeTeam: campusFirstRound ? "TCU" : "Georgia Tech", neutralSite: !campusFirstRound, seasonType: "postseason", venueId: campusFirstRound ? 3616 : 5348, venue: campusFirstRound ? "Amon G. Carter Stadium" : "Mercedes-Benz Stadium", eventName: campusFirstRound ? "College Football Playoff First Round Game" : "Peach Bowl", playoff: { competition: "cfp", round: campusFirstRound ? "first_round" : "quarterfinal" }, startDate: "2027-01-01T18:00:00Z" }];
+        if (championship) data = [{ id: "championship", homeTeam: "Utah", awayTeam: "Texas Tech", neutralSite: true, seasonType: "regular", venueId: 3687, venue: "AT&T Stadium", eventName: "Edward Jones Big 12 Championship", startDate: "2026-12-05T01:00:00Z" }];
+      }
       else if (url.pathname.endsWith("/game-day-guide")) { guideRequests.push(url.pathname); data = { venueName: "Mercedes-Benz Stadium", school: "Campus", traditions: { details: ["Campus-only rules"] } }; }
-      else if (/\/football\/venues\/\d+$/.test(url.pathname)) data = campusFirstRound ? { id: 3616, name: "Amon G. Carter Stadium", city: "Fort Worth", state: "TX", latitude: 32.7, longitude: -97.36 } : { id: 5348, name: "Mercedes-Benz Stadium", city: "Atlanta", state: "GA", latitude: 33.755, longitude: -84.401 };
-      else if (url.pathname.endsWith("/places")) data = { venue: { name: "Mercedes-Benz Stadium", city: "Atlanta", state: "GA", latitude: 33.755, longitude: -84.401 }, places: [] };
+      else if (/\/football\/venues\/\d+$/.test(url.pathname)) data = championship ? { id: 3687, name: "AT&T Stadium", city: "Arlington", state: "TX", latitude: 32.747778, longitude: -97.092778 } : campusFirstRound ? { id: 3616, name: "Amon G. Carter Stadium", city: "Fort Worth", state: "TX", latitude: 32.7, longitude: -97.36 } : { id: 5348, name: "Mercedes-Benz Stadium", city: "Atlanta", state: "GA", latitude: 33.755, longitude: -84.401 };
+      else if (url.pathname.endsWith("/places")) data = { venue: championship ? { name: "AT&T Stadium", city: "Arlington", state: "TX", latitude: 32.747778, longitude: -97.092778 } : { name: "Mercedes-Benz Stadium", city: "Atlanta", state: "GA", latitude: 33.755, longitude: -84.401 }, places: [] };
       else if (url.pathname === "/route") data = { distanceMeters: 1000000, durationSeconds: 30000, geometry: [[30, -97], [33.755, -84.401]] };
       else if (url.pathname === "/geocode") data = { latitude: 33.755, longitude: -84.401 };
       else if (url.pathname === "/football/along-the-way") data = { places: [] };
@@ -76,10 +79,29 @@ try {
     await page.getByPlaceholder("e.g., Houston, TX").fill("Austin, TX");
     await page.getByRole("button", { name: /Plan My Road Trip/ }).click();
     await page.waitForURL(/trip-hq/);
-    assert.equal(await page.locator(".bowl-destination-guide").count(), 0);
+    await page.locator('[data-bowl-destination="BOWL-FORT-WORTH"]').waitFor();
+    assert.equal(await page.locator(".bowl-guide-arrival").count(), 0);
     await page.evaluate(() => { location.hash = "/game-day"; });
     await page.locator(".game-day-guide-grid").waitFor();
     assert.ok(guideRequests.includes("/football/venues/3616/game-day-guide"));
+    championship = true;
+    await page.goto(`${baseURL}/#/choose-team`);
+    await page.locator(".team-choice").filter({ hasText: "Utah" }).click();
+    await page.getByRole("button", { name: /Big 12 Championship/ }).click();
+    await page.getByPlaceholder("e.g., Houston, TX").fill("Salt Lake City, Utah");
+    await page.getByRole("button", { name: /Plan My Road Trip/ }).click();
+    await page.waitForURL(/trip-hq/);
+    const arlington = page.locator('[data-bowl-destination="BOWL-ARLINGTON"]');
+    await arlington.waitFor();
+    assert.ok((await arlington.innerText()).includes("DESTINATION GUIDE"));
+    assert.equal(await page.locator(".is-coming-soon").count(), 0);
+    assert.equal(await arlington.locator(".bowl-guide-arrival").count(), 0);
+    await page.screenshot({ path: new URL(`arlington-championship-hq-${width}.png`, output).pathname, fullPage: true });
+    await page.evaluate(() => { location.hash = "/game-weekend"; });
+    await arlington.getByRole("heading", { name: "Texas Live!", exact: true }).waitFor();
+    assert.equal(await arlington.locator('a[href*="collegefootballplayoff.com"]').count(), 0);
+    await page.screenshot({ path: new URL(`arlington-championship-weekend-${width}.png`, output).pathname, fullPage: true });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     assert.deepEqual(errors, []);
     console.log(`Passed host catalog, CFP search, deep links, exact-venue recommendations, trip integration, and campus-policy exclusion at ${width}px`);
     await page.close();

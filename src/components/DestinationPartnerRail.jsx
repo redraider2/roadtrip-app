@@ -22,6 +22,7 @@ function availablePosition(index) {
 export default function DestinationPartnerRail({
   contextLabel,
   postseason = false,
+  hostDestination = false,
   partners = [],
   minimumPositions = 5,
   salesPreview = false,
@@ -44,7 +45,7 @@ export default function DestinationPartnerRail({
     ...recommendationExcludeNames,
     ...realPartners.map((p) => p.businessName || p.name),
     ...discoveryPartners.map((p) => p.businessName || p.name),
-  ], contextLabel, { postseason }).slice(0, availableCount);
+  ], contextLabel, { postseason, hostDestination }).slice(0, availableCount);
 
   if (hideEmpty && occupiedCount === 0 && recommendations.length === 0) return null;
 
