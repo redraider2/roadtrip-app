@@ -76,7 +76,7 @@ async function loadFootballVenues() {
     "cfbd:venues:v2",
     // A fallback is useful during an outage, but must not hide the provider's
     // recovered directory for a full day.
-    directory => directory.isFallback ? 30_000 : FOOTBALL_CACHE_TTL_MS.venues,
+    directory => directory.isFallback ? 30000 : FOOTBALL_CACHE_TTL_MS.venues,
     async () => {
       const response = await fetchWithRetry("https://api.collegefootballdata.com/venues", {
         headers: { Authorization: `Bearer ${process.env.CFBD_API_KEY}` },
