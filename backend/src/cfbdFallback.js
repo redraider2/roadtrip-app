@@ -10,17 +10,9 @@ const CFBD_VENUES_URL = "https://api.collegefootballdata.com/venues";
 const ESPN_TEAMS_URL =
   "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams?limit=500";
 
-const VENUE_SNAPSHOTS = [
-  {
-    id: 3784,
-    name: "Galaxy Stadium",
-    city: "Lubbock",
-    state: "TX",
-    capacity: 60229,
-    latitude: 33.5911861,
-    longitude: -101.8722462,
-  },
-];
+const VENUE_SNAPSHOTS = require("../data/footballVenueFallbacks.json").venues.map(venue =>
+  venue.id === 3784 ? { ...venue, name: "Galaxy Stadium" } : venue
+);
 
 const GAME_SNAPSHOTS = new Map([
   [

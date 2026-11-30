@@ -58,7 +58,7 @@ async function loadCachedFootballData(key, ttlMs, loader) {
     .then((value) => {
       footballDataCache.set(key, {
         value,
-        expiresAt: Date.now() + ttlMs,
+        expiresAt: Date.now() + (typeof ttlMs === "function" ? ttlMs(value) : ttlMs),
       });
       return value;
     })
@@ -68,6 +68,26 @@ async function loadCachedFootballData(key, ttlMs, loader) {
 
   footballDataInflight.set(key, pending);
   return pending;
+}
+
+
+async function loadFootballVenues() {
+  return loadCachedFootballData(
+    "cfbd:venues:v2",
+    // A fallback is useful during an outage, but must not hide the provider's
+    // recovered directory for a full day.
+    directory => directory.isFallback ? 30_000 : FOOTBALL_CACHE_TTL_MS.venues,
+    async () => {
+      const response = await fetchWithRetry("https://api.collegefootballdata.com/venues", {
+        headers: { Authorization: `Bearer ${process.env.CFBD_API_KEY}` },
+      });
+      if (!response.ok) throw new Error(`CFBD venue request failed: ${response.status}`);
+      return {
+        venues: await response.json(),
+        isFallback: Boolean(response.headers.get("X-Kickoff-Miles-Fallback")),
+      };
+    }
+  );
 }
 
 
@@ -1842,37 +1862,15 @@ app.get("/football/venues/:venueId", async (req, res) => {
         .json({ error: "CFBD_API_KEY is not configured" });
     }
 
-    const venues = await loadCachedFootballData(
-      "cfbd:venues",
-      FOOTBALL_CACHE_TTL_MS.venues,
-      async () => {
-        const cfbdResponse = await fetch(
-          "https://api.collegefootballdata.com/venues",
-          {
-            headers: {
-              Authorization: `Bearer ${process.env.CFBD_API_KEY}`,
-            },
-          }
-        );
-
-        if (!cfbdResponse.ok) {
-          const errorText = await cfbdResponse.text();
-          throw new Error(
-            `CFBD venue request failed: ${cfbdResponse.status} ${errorText}`
-          );
-        }
-
-        return cfbdResponse.json();
-      }
-    );
+    const { venues, isFallback } = await loadFootballVenues();
 
     const venue = venues.find(
       (item) => String(item.id) === String(venueId)
     );
 
     if (!venue) {
-      return res.status(404).json({
-        error: "Venue not found",
+      return res.status(isFallback ? 503 : 404).json({
+        error: isFallback ? "Venue details are temporarily unavailable. Please try again shortly." : "Venue not found",
       });
     }
 
@@ -1909,36 +1907,16 @@ app.get("/football/venues/:venueId/places", googleEndpointLimiter, async (req, r
       });
     }
 
-    const venues = await loadCachedFootballData(
-      "cfbd:venues",
-      FOOTBALL_CACHE_TTL_MS.venues,
-      async () => {
-        const venueResponse = await fetchWithRetry(
-          "https://api.collegefootballdata.com/venues",
-          {
-            headers: {
-              Authorization: `Bearer ${process.env.CFBD_API_KEY}`,
-            },
-          }
-        );
-
-        if (!venueResponse.ok) {
-          const errorText = await venueResponse.text();
-          throw new Error(
-            `CFBD venue request failed: ${venueResponse.status} ${errorText}`
-          );
-        }
-
-        return venueResponse.json();
-      }
-    );
+    const { venues, isFallback } = await loadFootballVenues();
 
     const venue = venues.find(
       (item) => String(item.id) === String(venueId)
     );
 
     if (!venue) {
-      return res.status(404).json({ error: "Venue not found" });
+      return res.status(isFallback ? 503 : 404).json({
+        error: isFallback ? "Venue details are temporarily unavailable. Please try again shortly." : "Venue not found",
+      });
     }
 
     const allowedCategories = {
