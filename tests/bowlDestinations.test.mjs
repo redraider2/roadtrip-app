@@ -24,17 +24,20 @@ test("2026 host catalog covers seven CFP sites with exact, unique API venue iden
       assert.ok(!/university resource/i.test(entry.actions[0].label));
     }
   }
-  assert.equal(venueIds.size, 35);
+  assert.equal(venueIds.size, 37);
   assert.equal(getBowlDestination(999999), null);
   assert.equal(getBowlDestination(null), null);
 });
 
-test("new Puerto Rico hosts are browsable without inventing provider venue IDs", () => {
-  for (const id of ["BOWL-SAN-JUAN", "BOWL-BAYAMON"]) {
+test("Puerto Rico bowl games resolve to their exact host guides and local recommendations", () => {
+  for (const [id, venueId] of [["BOWL-SAN-JUAN", 4882], ["BOWL-BAYAMON", 11946]]) {
     const guide = getBowlDestinationById(id);
     assert.equal(guide.state, "PR");
-    assert.deepEqual(guide.destinationVenueIds, []);
-    assert.equal(guide.venueEvidence.matchStatus, "awaiting_provider_venue");
+    assert.equal(getBowlDestination(venueId), guide);
+    assert.equal(getDestinationPicks(venueId, { postseason: true }).destinationId, id);
+    assert.equal(bowlVenueLocation({ id: venueId, state: null }).state, "PR");
+    assert.equal(guide.venueEvidence.matchStatus, "matched_provider_game");
+    assert.equal(guide.venueStatusNote, undefined);
     assert.ok(guide.travelNote);
     assert.ok(getBowlGuidePicks(guide).length >= 5);
   }

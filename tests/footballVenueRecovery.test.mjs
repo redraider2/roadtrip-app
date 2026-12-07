@@ -14,6 +14,7 @@ test("neutral venues work during an outage and fallback cache recovers after 30 
   let outage = true;
   let upstreamCalls = 0;
   let placesLocation;
+  const placesLocations = [];
   let now = Date.now();
   t.mock.method(Date, "now", () => now);
   t.mock.method(console, "warn", () => {});
@@ -24,10 +25,12 @@ test("neutral venues work during an outage and fallback cache recovers after 30 
       return outage ? new Response("Temporary outage", { status: 503 }) : Response.json([
         { id: 3687, name: "AT&T Stadium", city: "Arlington", state: "TX", latitude: 32.747778, longitude: -97.092778 },
         { id: 999999, name: "New Venue", city: "Test City", state: "TX" },
+        { id: 11946, name: "Juan Ramón Loubriel Stadium", city: "Bayamon", state: null, latitude: null, longitude: null },
       ]);
     }
     assert.equal(url, "https://places.googleapis.com/v1/places:searchNearby");
     placesLocation = JSON.parse(options.body).locationRestriction.circle.center;
+    placesLocations.push(placesLocation);
     return Response.json({ places: [] });
   };
   require("../backend/src/cfbdFallback.js");
@@ -35,6 +38,23 @@ test("neutral venues work during an outage and fallback cache recovers after 30 
   const server = app.listen(0, "127.0.0.1");
   await once(server, "listening");
   const base = `http://127.0.0.1:${server.address().port}/football/venues/`;
+  async function checkPuertoRicoVenues() {
+    for (const [id, city, latitude, longitude] of [[4882, "San Juan", 18.41667, -66.07306], [11946, "Bayamon", 18.393425, -66.15085]]) {
+      const response = await nativeFetch(base + id);
+      assert.equal(response.status, 200);
+      const venue = await response.json();
+      assert.equal(venue.state, "PR");
+      assert.equal(venue.city.normalize("NFD").replace(/\p{Diacritic}/gu, ""), city);
+      assert.equal(venue.latitude, latitude);
+      assert.equal(venue.longitude, longitude);
+      const places = await nativeFetch(base + id + "/places?category=hotel");
+      assert.equal(places.status, 200);
+      assert.ok(placesLocations.some(location => location.latitude === latitude && location.longitude === longitude));
+      const data = await places.json();
+      assert.equal(data.venue.latitude, latitude);
+      assert.equal(data.venue.longitude, longitude);
+    }
+  }
   try {
     const stadiumResponse = await nativeFetch(base + "3687");
     assert.equal(stadiumResponse.status, 200);
@@ -50,12 +70,14 @@ test("neutral venues work during an outage and fallback cache recovers after 30 
     assert.equal(places.status, 200);
     assert.deepEqual(placesLocation, { latitude: stadium.latitude, longitude: stadium.longitude });
     assert.equal(upstreamCalls, 1, "Fallback should share a short cache across both handlers");
+    await checkPuertoRicoVenues();
     outage = false;
     now += 30_001;
     const recovered = await nativeFetch(base + "999999");
     assert.equal(recovered.status, 200);
     assert.equal((await recovered.json()).name, "New Venue");
     assert.equal(upstreamCalls, 2, "Recovered provider must be retried promptly");
+    await checkPuertoRicoVenues();
     now += 30_001;
     assert.equal((await nativeFetch(base + "3687")).status, 200);
     assert.equal((await nativeFetch(base + "111111")).status, 404);

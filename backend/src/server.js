@@ -7,6 +7,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const db = require("./db");
 const { loadTeamSchedule, filterTeamSchedule } = require("./footballSchedule");
+const { completeFootballVenues } = require("./footballVenueCorrections");
 const {
   createGoogleProtection,
   coordinateKey,
@@ -83,7 +84,7 @@ async function loadFootballVenues() {
       });
       if (!response.ok) throw new Error(`CFBD venue request failed: ${response.status}`);
       return {
-        venues: await response.json(),
+        venues: completeFootballVenues(await response.json()),
         isFallback: Boolean(response.headers.get("X-Kickoff-Miles-Fallback")),
       };
     }
