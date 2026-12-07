@@ -1,0 +1,26 @@
+{
+  "reviewedOn": "2026-12-07",
+  "identitySource": "https://api.collegefootballdata.com/games?year=2026&seasonType=postseason",
+  "venues": [
+    {
+      "id": 4882,
+      "name": "Hiram Bithorn Stadium",
+      "city": "San Juan",
+      "state": "PR",
+      "capacity": null,
+      "latitude": 18.41667,
+      "longitude": -66.07306,
+      "locationSource": "https://en.wikipedia.org/wiki/Hiram_Bithorn_Stadium"
+    },
+    {
+      "id": 11946,
+      "name": "Juan Ramón Loubriel Stadium",
+      "city": "Bayamón",
+      "state": "PR",
+      "capacity": null,
+      "latitude": 18.393425,
+      "longitude": -66.15085,
+      "locationSource": "https://en.wikipedia.org/wiki/Juan_Ram%C3%B3n_Loubriel_Stadium"
+    }
+  ]
+}

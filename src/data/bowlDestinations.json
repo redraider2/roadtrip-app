@@ -516,7 +516,9 @@
       "state": "PR",
       "season": 2026,
       "venueName": "Hiram Bithorn Stadium",
-      "destinationVenueIds": [],
+      "destinationVenueIds": [
+        "4882"
+      ],
       "events": [
         "San Juan Bowl"
       ],
@@ -526,10 +528,12 @@
       "cfpSourceUrl": null,
       "venueEvidence": {
         "provider": "College Football Data",
-        "endpoint": "/venues",
-        "venueId": null,
-        "retrievedOn": "2026-11-18",
-        "matchStatus": "awaiting_provider_venue"
+        "endpoint": "/games?year=2026&seasonType=postseason",
+        "venueId": 4882,
+        "retrievedOn": "2026-12-07",
+        "matchStatus": "matched_provider_game",
+        "gameId": 401932016,
+        "providerVenueName": "Hiram Bithorn Stadium"
       },
       "arrival": [
         {
@@ -642,7 +646,6 @@
       ],
       "city": "San Juan",
       "travelNote": "Mainland travelers need flights and local ground transport; this island venue is not a continuous drive from the mainland.",
-      "venueStatusNote": "Local guide available now. Game trip planning opens when the schedule provider confirms this venue.",
       "intro": "Plan your San Juan bowl weekend around Hiram Bithorn Stadium, with local places and official event resources.",
       "eventPlanning": {
         "text": "Use the organizer’s current event information for fan activities, tailgating access, and opening times. Do not assume regular-season team rules apply.",
@@ -1565,7 +1568,9 @@
       "state": "PR",
       "season": 2026,
       "venueName": "Juan Ramón Loubriel Stadium",
-      "destinationVenueIds": [],
+      "destinationVenueIds": [
+        "11946"
+      ],
       "events": [
         "Puerto Rico Bowl"
       ],
@@ -1575,10 +1580,12 @@
       "cfpSourceUrl": null,
       "venueEvidence": {
         "provider": "College Football Data",
-        "endpoint": "/venues",
-        "venueId": null,
-        "retrievedOn": "2026-11-18",
-        "matchStatus": "awaiting_provider_venue"
+        "endpoint": "/games?year=2026&seasonType=postseason",
+        "venueId": 11946,
+        "retrievedOn": "2026-12-07",
+        "matchStatus": "matched_provider_game",
+        "gameId": 401874409,
+        "providerVenueName": "Juan Ramón Loubriel Stadium"
       },
       "arrival": [
         {
@@ -1691,7 +1698,6 @@
       ],
       "city": "Bayamón",
       "travelNote": "Mainland travelers need flights and local ground transport; this island venue is not a continuous drive from the mainland.",
-      "venueStatusNote": "Local guide available now. Game trip planning opens when the schedule provider confirms this venue.",
       "intro": "Plan your Bayamón bowl weekend around Juan Ramón Loubriel Stadium, with local places and official event resources.",
       "eventPlanning": {
         "text": "Use the organizer’s current event information for fan activities, tailgating access, and opening times. Do not assume regular-season team rules apply.",
