@@ -1,6 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getUpcomingGames } from "../src/lib/footballSchedule.js";
+import { getUpcomingGames, gameResult } from "../src/lib/footballSchedule.js";
+
+test("results distinguish final shutouts from pending scores and use the selected team's perspective", () => {
+  const game = { homeTeam: "Alabama", awayTeam: "Texas", homePoints: 24, awayPoints: 0, completed: true };
+  assert.equal(gameResult(game, "Alabama"), "W 24–0 · Final");
+  assert.equal(gameResult(game, "Texas"), "L 0–24 · Final");
+  assert.equal(gameResult({ ...game, awayPoints: null }, "Texas"), "Final · Score unavailable");
+  assert.equal(gameResult({ ...game, completed: false, startDate: "2020-01-01" }, "Texas"), "Result pending");
+  assert.equal(getUpcomingGames([{ ...game, startDate: "2099-01-01" }]).length, 0);
+});
 
 test("past games and kickoffs that have started are excluded", () => {
   const games = [

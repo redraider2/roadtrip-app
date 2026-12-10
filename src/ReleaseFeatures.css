@@ -1,0 +1,71 @@
+.home-hero-copy > .home-no-account { margin: 12px auto 0; font-size: .95rem; line-height: 1.6; color: #f4e4c3; }
+.home-sample, .home-resume { width: min(100%, 1100px); margin: 24px auto; border: 1px solid #ad956a; border-radius: 18px; background: #14272b; color: #fff8e9; overflow: hidden; }
+.home-sample { display: grid; grid-template-columns: 1fr 1fr; text-align: left; }
+.home-sample figure { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.home-sample figure img { width: 100%; height: 100%; min-height: 230px; object-fit: cover; }
+.home-sample figcaption { padding: 10px 16px; font-size: .72rem; line-height: 1.5; background: #102023; }
+.home-sample a, .destination-weather a { color: #f2d08b; }
+.home-sample-copy { padding: 30px; }
+.home-sample h2, .home-resume h2 { margin: 12px 0; color: #fff8e9; font-size: clamp(1.4rem, 3vw, 2rem); }
+.home-sample p { line-height: 1.65; }
+.home-sample small { display: block; margin-top: 16px; }
+.sample-route { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 16px 0; color: #f2d08b; font-size: .85rem; }
+.sample-trip-note { color: #e1e7e0; font-size: .9rem; }
+.home-resume { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px; box-sizing: border-box; text-align: left; }
+.home-resume-actions { display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
+.home-resume p { overflow-wrap: anywhere; }
+.trip-sharing, .destination-weather, .team-schedule { margin: 20px 0; padding: 22px; border: 1px solid #b9ac91; border-radius: 14px; background: #fff9ed; color: #203a35; }
+.trip-sharing-heading, .destination-weather { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.trip-sharing p, .destination-weather p, .team-schedule p { margin: 8px 0; line-height: 1.6; }
+.trip-sharing .primary-button, .home-resume .primary-button, .home-sample .primary-button { width: auto; min-height: 44px; flex-shrink: 0; }
+.trip-share-form { display: grid; gap: 16px; margin-top: 20px; border-top: 1px solid #d3c9b7; padding-top: 20px; }
+.trip-share-form h2 { color: #203a35; margin: 0; font-size: 1.3rem; }
+.trip-share-form label { display: grid; gap: 8px; font-weight: 650; }
+.trip-share-form .share-checkbox { display: flex; align-items: center; min-height: 44px; }
+.share-checkbox input { width: 20px; height: 20px; accent-color: #205246; }
+.trip-share-form input.trip-input { box-sizing: border-box; width: 100%; min-width: 0; background: #fff; color: #203a35; border: 1px solid #857a68; }
+.trip-share-form .ghost-button, .destination-weather .ghost-button { color: #203a35; border-color: #857a68; }
+.share-link-result { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+.trip-share-form small, .destination-weather small, .team-schedule small { line-height: 1.6; }
+.trip-share-form ul { max-height: 180px; overflow-y: auto; margin: 0; }
+.destination-weather { background: #183c35; color: #fff8e9; }
+.destination-weather .section-kicker { color: #f2d08b; }
+.destination-weather .ghost-button { color: #fff8e9; border-color: #a0b8aa; }
+.weather-temperature { font-size: 2rem; margin-right: 8px; }
+.team-schedule { margin-top: 32px; }
+.team-schedule summary { cursor: pointer; font-weight: 750; min-height: 44px; align-content: center; }
+.schedule-table-wrap { overflow-x: auto; }
+.team-schedule table { width: 100%; border-collapse: collapse; font-size: .9rem; text-align: left; }
+.team-schedule caption { text-align: left; padding: 12px 0; font-weight: 700; }
+.team-schedule td, .team-schedule th { padding: 14px 12px; border-bottom: 1px solid #d7d0c1; vertical-align: top; }
+.team-schedule th { background: #eee6d6; }
+.release-notice { padding: 20px; background: #fff9ed; color: #203a35; }
+html:root .home-sample .section-kicker,
+html:root .home-resume .section-kicker,
+html:root .destination-weather .section-kicker { color: #f2d08b; }
+.trip-sharing button.primary-button,
+.home-resume button.primary-button,
+.home-sample button.primary-button,
+.trip-stops-section button.primary-button { background: #a8342d; border-color: #a8342d; color: #fff; min-height: 44px; }
+.trip-sharing button.primary-button:hover,
+.home-resume button.primary-button:hover,
+.home-sample button.primary-button:hover,
+.trip-stops-section button.primary-button:hover { background: #842921; }
+html:root .trip-stops-section .trip-input { background: #fff; color: #292c2d; border-color: #9b9385; color-scheme: light; }
+html:root .trip-stops-section .trip-input::placeholder,
+.trip-share-form .trip-input::placeholder { color: #66665f; }
+html:root .trip-stops-section .trip-input:focus,
+.trip-share-form .trip-input:focus { outline: 2px solid #326250; outline-offset: 2px; }
+html:root .destination-weather button.ghost-button { color: #fff8e9; border-color: #a0b8aa; }
+@media (max-width: 680px) {
+  .home-sample { grid-template-columns: 1fr; }
+  .home-sample figure img { height: 180px; min-height: 0; }
+  .home-sample-copy { padding: 22px; }
+  .home-resume, .trip-sharing-heading, .destination-weather { flex-direction: column; align-items: stretch; }
+  .home-resume-actions { width: 100%; }
+  .trip-sharing, .destination-weather, .team-schedule { padding: 16px; }
+  .share-link-result { grid-template-columns: minmax(0, 1fr); }
+  .team-schedule td, .team-schedule th { padding: 12px 7px; font-size: .8rem; }
+  .trip-stops-section .trip-form { align-items: stretch; }
+  .trip-stops-section .trip-input { flex: 0 0 auto; width: 100%; min-width: 0; min-height: 44px; }
+}

@@ -1,4 +1,19 @@
-export default function SampleTrip({ onChooseTeam, onBrowseDestinations, standalone = false }) {
+import { getStadiumProfile } from "../lib/stadiumProfiles.js";
+
+export default function SampleTrip({ onChooseTeam, onBrowseDestinations, onOpen, standalone = false }) {
+  const { photo } = getStadiumProfile("3657");
+  if (!standalone) return <section id="sample-trip" tabIndex={-1} className="home-sample-trip" aria-labelledby="sample-trip-title">
+    <div className="home-sample">
+      <figure><img src={`${import.meta.env.BASE_URL}${photo.path}`} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
+        <figcaption>Photo: <a href={photo.sourceUrl} target="_blank" rel="noreferrer">{photo.creator}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a> · Cropped to fit.</figcaption></figure>
+      <div className="home-sample-copy"><span className="section-kicker">TAKE A LOOK BEFORE YOU PLAN</span><h2 id="sample-trip-title">Chicago to Tuscaloosa</h2>
+        <p>A road trip to Bryant-Denny, from the first mile to the stadium gates.</p>
+        <div className="sample-route" aria-label="Illustrative route from Chicago to Tuscaloosa"><span>Chicago, IL</span><span aria-hidden="true">● ━ ━ ━ ━ ●</span><span>Tuscaloosa, AL</span></div>
+        <p className="sample-trip-note">Explore the route, food stops, places to stay, and game-day guide. Mileage and drive time are calculated when you open the trip.</p>
+        <button type="button" className="primary-button" onClick={onOpen}>Explore this sample trip →</button><small>Example trip · No game or booking selected</small>
+      </div>
+    </div>
+  </section>;
   return (
     <section className="home-sample-trip" id="sample-trip" tabIndex={-1} aria-labelledby="sample-trip-title">
       <header className="sample-trip-heading">

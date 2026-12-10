@@ -1,7 +1,7 @@
 export const FAQ_QUESTIONS = [
   {
     question: "Do I need an account to plan a trip?",
-    answer: "No account is needed to choose your team, pick a road game, map your drive, or explore destinations. Sign in when you want to save your trip and come back to it later.",
+    answer: "No account is needed to choose your team, pick a road game, map your drive, or explore destinations. Your latest guest trip is saved in this browser so you can return later. Share a copy with friends, or sign in to create account-saved trips.",
   },
   {
     question: "How does Kickoff Miles help beyond a map or booking site?",

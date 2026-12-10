@@ -16,6 +16,8 @@ async function loadTeamSchedule({ team, year, includePostseason, fetchGames, ven
       startDate: game.startDate,
       startTimeTBD: game.startTimeTBD,
       completed: game.completed,
+      homePoints: game.homePoints ?? null,
+      awayPoints: game.awayPoints ?? null,
       playoff: game.playoff || null,
       conferenceGame: game.conferenceGame,
       neutralSite: game.neutralSite,

@@ -51,3 +51,15 @@ export function playoffRoundLabel(game) {
   };
   return game.playoff?.roundName || rounds[game.playoff?.round] || "College Football Playoff";
 }
+
+export function gameResult(game, team, now = new Date()) {
+  const hasScores = Number.isFinite(game.homePoints) && Number.isFinite(game.awayPoints);
+  if (game.completed && hasScores) {
+    const ours = game.homeTeam === team ? game.homePoints : game.awayPoints;
+    const theirs = game.homeTeam === team ? game.awayPoints : game.homePoints;
+    return `${ours === theirs ? "T" : ours > theirs ? "W" : "L"} ${ours}–${theirs} · Final`;
+  }
+  if (game.completed) return "Final · Score unavailable";
+  if (!getUpcomingGames([game], now).length) return "Result pending";
+  return game.startTimeTBD || !game.startDate ? "Kickoff TBD" : "Scheduled";
+}

@@ -126,7 +126,7 @@ test("Home presents one primary journey action", () => {
   assert.ok(homeSource.includes("<span>Hit</span>"));
   assert.ok(homeSource.includes('<span className="home-headline-line">The Road!</span>'));
   assert.ok(appCssSource.includes("gap: clamp(0.28em, 1.6vw, 0.42em)"));
-  assert.ok(homeSource.includes("Pick your team. Choose a game. Build the road trip."));
+  assert.ok(homeSource.includes("Pick your team. Choose a game. No account needed to start."));
   assert.ok(homeSource.includes("Choose Your Team"));
   assert.ok(homeSource.includes("onClick={onChooseTeam}"));
   assert.ok(appSource.includes('onChooseTeam={() => navigateTo("choose-team")}'));

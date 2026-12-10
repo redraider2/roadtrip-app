@@ -12,7 +12,7 @@ test("public schedule endpoint separates postseason cache and retains legacy awa
   process.env.CFBD_API_KEY = "test-only";
   const calls = [];
   const regular = [
-    { id: 1, homeTeam: "Fixture Team", awayTeam: "Visitor", seasonType: "regular", venueId: 10 },
+    { id: 1, homeTeam: "Fixture Team", awayTeam: "Visitor", seasonType: "regular", venueId: 10, completed: true, homePoints: 24, awayPoints: 0 },
     { id: 2, homeTeam: "Host", awayTeam: "Fixture Team", seasonType: "regular", venueId: 20 },
     { id: 3, homeTeam: "Fixture Team", awayTeam: "Neutral Opponent", seasonType: "regular", neutralSite: true, venueId: 30 },
   ];
@@ -40,6 +40,10 @@ test("public schedule endpoint separates postseason cache and retains legacy awa
     assert.equal(postseason[0].venueId, 40);
     const all = await (await originalFetch(`${base}&includePostseason=true`)).json();
     assert.equal(all.length, 4);
+    const completed = all.find(game => game.id === 1);
+    assert.equal(completed.completed, true);
+    assert.equal(completed.homePoints, 24);
+    assert.equal(completed.awayPoints, 0);
     assert.deepEqual(calls, ["regular", "both"]);
   } finally {
     global.fetch = originalFetch;

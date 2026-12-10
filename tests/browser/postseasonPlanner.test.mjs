@@ -36,7 +36,7 @@ try {
       if (url.pathname === "/football/teams") data = teams;
       else if (url.pathname === "/football/games") {
         assert.equal(url.searchParams.get("includePostseason"), "true");
-        assert.equal(url.searchParams.get("roadOnly"), "true");
+        assert.equal(url.searchParams.get("roadOnly"), null);
         if (availableGames === null) return route.fulfill({ status: 502, json: { error: "Provider unavailable" } });
         data = availableGames;
       } else if (url.pathname === "/trips" && request.method() === "POST") {

@@ -8,6 +8,8 @@ const jwt = require("jsonwebtoken");
 const db = require("./db");
 const { loadTeamSchedule, filterTeamSchedule } = require("./footballSchedule");
 const { completeFootballVenues } = require("./footballVenueCorrections");
+const { createWeatherService } = require("./destinationWeather");
+const destinationWeather = createWeatherService();
 const {
   createGoogleProtection,
   coordinateKey,
@@ -1567,6 +1569,21 @@ app.get("/football/teams", async (req, res) => {
     return res.status(502).json({
       error: "Failed to load college football teams",
     });
+  }
+});
+
+app.get("/weather", async (req, res) => {
+  const latitude = Number(req.query.latitude);
+  const longitude = Number(req.query.longitude);
+  if (!req.query.latitude || !req.query.longitude || !Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
+    return res.status(400).json({ error: "Valid destination coordinates are required" });
+  }
+  try {
+    const weather = await destinationWeather.load(latitude, longitude);
+    res.set("Cache-Control", "public, max-age=300");
+    return res.json(weather);
+  } catch {
+    return res.status(503).json({ error: "Current destination weather is unavailable" });
   }
 });
 

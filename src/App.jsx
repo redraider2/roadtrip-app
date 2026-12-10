@@ -58,6 +58,11 @@ import { useJourneyNavigation } from "./screens/useJourneyNavigation.js";
 import { selectDestinationDemoPartner } from "./lib/destinationAdvertising.js";
 import { createJourneyAnalytics } from "./lib/journeyAnalytics.js";
 import { getUpcomingGames, formatGameMatchup } from "./lib/footballSchedule.js";
+import { GUEST_TRIP_KEY, readInitialTrip, readGuestTrip, readSharedTrip } from "./lib/guestTrips.js";
+import { SAMPLE_TRIP } from "./lib/sampleTrip.js";
+import TripSharing from "./components/TripSharing.jsx";
+import DestinationWeather from "./components/DestinationWeather.jsx";
+import "./ReleaseFeatures.css";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_URL || "http://localhost:5001";
@@ -319,6 +324,14 @@ function App() {
   }, [activeScreen, sampleTripRequested]);
   const [journeyAnalytics] = useState(() => createJourneyAnalytics());
   const tripSubmissionInFlight = useRef(false);
+  const [initialJourney] = useState(() => {
+    let storage;
+    try { storage = window.localStorage; } catch { /* Shared links still work without storage. */ }
+    return readInitialTrip(storage, window.location.hash);
+  });
+  const [linkMessage, setLinkMessage] = useState(initialJourney.message);
+  const [guestDraft, setGuestDraft] = useState(initialJourney.draft);
+  const [recoveryMessage, setRecoveryMessage] = useState("Your guest trip is saved on this browser. Return here to continue planning.");
   const [auth, setAuth] = useState(() => getStoredAuth());
   const [authMode, setAuthMode] = useState("login");
   const [authUsername, setAuthUsername] = useState("");
@@ -327,8 +340,10 @@ function App() {
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
 
-  const [trips, setTrips] = useState([]);
+  const [trips, setTrips] = useState(() => initialJourney.draft ? [initialJourney.draft.trip] : []);
   const [activeTripId, setActiveTripId] = useState(null);
+  const activeTripIdRef = useRef(activeTripId);
+  useEffect(() => { activeTripIdRef.current = activeTripId; }, [activeTripId]);
   const [tripsError, setTripsError] = useState("");
 
   const [tripName, setTripName] = useState("");
@@ -342,7 +357,7 @@ function App() {
   const [footballGames, setFootballGames] = useState([]);
   const [scheduleNow, setScheduleNow] = useState(() => new Date());
   const [selectedFootballGameId, setSelectedFootballGameId] = useState("");
-  const [dailyDriveHours, setDailyDriveHours] = useState("8");
+  const [dailyDriveHours, setDailyDriveHours] = useState(initialJourney.draft?.dailyDriveHours || "8");
   const [footballStart, setFootballStart] = useState("");
   const [footballLoading, setFootballLoading] = useState(false);
   const [footballError, setFootballError] = useState("");
@@ -372,7 +387,7 @@ function App() {
   const [alongTheWayLoading, setAlongTheWayLoading] = useState(false);
   const [alongTheWayError, setAlongTheWayError] = useState("");
 
-  const [stops, setStops] = useState([]);
+  const [stops, setStops] = useState(initialJourney.draft?.stops || []);
   const [stopsError, setStopsError] = useState("");
   const [stopName, setStopName] = useState("");
   const [stopType, setStopType] = useState("waypoint");
@@ -474,7 +489,6 @@ function App() {
       // in-memory preview when the auth-change effect reloads the trip list.
       setTrips((currentTrips) => currentTrips.filter((trip) => trip.isPreview));
       setActiveTripId(null);
-      setStops([]);
       setTripsError("");
       return;
     }
@@ -514,9 +528,10 @@ function App() {
         highlights: [],
       }));
 
-      setTrips(normalizedTrips);
+      setTrips(current => [...normalizedTrips, ...current.filter(trip => trip.isPreview)]);
 
       setActiveTripId((currentId) => {
+        if (currentId === null && initialJourney.draft) return null;
         if (currentId && normalizedTrips.some((t) => t.id === currentId)) {
           return currentId;
         }
@@ -527,7 +542,7 @@ function App() {
       console.error("Failed to load trips:", err);
       setTripsError("Trips could not be loaded.");
     }
-  }, [auth?.token]);
+  }, [auth?.token, initialJourney.draft]);
 
   const fetchStops = useCallback(async (tripId) => {
     if (!tripId || !auth?.token) {
@@ -547,7 +562,7 @@ function App() {
       if (!res.ok) throw new Error("Failed to fetch stops");
 
       const data = await res.json();
-      setStops(data);
+      if (activeTripIdRef.current === tripId) setStops(data);
     } catch (err) {
       console.error("Fetch stops failed:", err);
       setStopsError("Stops could not be loaded for this trip.");
@@ -616,7 +631,7 @@ function App() {
         const res = await fetch(
           `${API_BASE_URL}/football/games?team=${encodeURIComponent(
             selectedFootballTeam
-          )}&year=${FOOTBALL_SEASON}&roadOnly=true&includePostseason=true`,
+          )}&year=${FOOTBALL_SEASON}&includePostseason=true`,
           { signal: controller.signal }
         );
 
@@ -657,6 +672,66 @@ function App() {
   );
 
   useEffect(() => {
+    let lastHash = window.location.hash;
+    function importSharedTrip() {
+      const hash = window.location.hash;
+      if (hash === lastHash) return;
+      lastHash = hash;
+      try {
+        const draft = readSharedTrip(hash);
+        if (!draft) return;
+        setTrips(current => [...current.filter(trip => !trip.isPreview), draft.trip]);
+        setStops(draft.stops); setDailyDriveHours(draft.dailyDriveHours);
+        setActiveTripId(null);
+        setSelectedFootballTeam(""); setSelectedFootballGameId(""); setFootballGames([]);
+        setLinkMessage("");
+      } catch {
+        setLinkMessage("That trip link could not be opened. Your existing draft is still available.");
+      }
+    }
+    window.addEventListener("hashchange", importSharedTrip);
+    window.addEventListener("popstate", importSharedTrip);
+    return () => {
+      window.removeEventListener("hashchange", importSharedTrip);
+      window.removeEventListener("popstate", importSharedTrip);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!activeTrip?.isPreview || activeTrip.isSample) return;
+    try {
+      const draft = { version: 1, trip: activeTrip, stops, dailyDriveHours, savedAt: new Date().toISOString() };
+      setGuestDraft(draft);
+      localStorage.setItem(GUEST_TRIP_KEY, JSON.stringify(draft));
+      if (new URLSearchParams(window.location.hash.split("?")[1]).has("trip")) {
+        window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#/trip-hq`);
+      }
+      setRecoveryMessage("Your guest trip is saved on this browser. Return here to continue planning.");
+    } catch {
+      setRecoveryMessage("This browser could not save your trip. Create a share link to keep a copy before leaving.");
+    }
+  }, [activeTrip, stops, dailyDriveHours]);
+
+  function openSampleTrip() {
+    setTrips(current => [...current.filter(trip => !trip.isPreview), { ...SAMPLE_TRIP }]);
+    setStops([]);
+    setActiveTripId(null);
+    setSelectedFootballTeam("");
+    setSelectedFootballGameId("");
+    setFootballGames([]);
+    setDailyDriveHours("8");
+    navigateTo("trip-hq");
+  }
+
+  function discardGuestTrip() {
+    try { localStorage.removeItem(GUEST_TRIP_KEY); } catch { /* Storage may be disabled. */ }
+    setGuestDraft(null);
+    setTrips(current => current.filter(trip => !trip.isPreview));
+    setActiveTripId(null);
+    setStops([]);
+  }
+
+  useEffect(() => {
     const refresh = () => setScheduleNow(new Date());
     const timer = window.setInterval(refresh, 60_000);
     window.addEventListener("focus", refresh);
@@ -666,14 +741,14 @@ function App() {
     };
   }, []);
 
-  const upcomingFootballGames = getUpcomingGames(footballGames, scheduleNow);
+  const upcomingFootballGames = getUpcomingGames(footballGames, scheduleNow).filter(game => game.awayTeam === selectedFootballTeam || game.neutralSite || game.seasonType === "postseason");
 
   const selectedFootballGame = useMemo(
     () =>
       getUpcomingGames(footballGames, scheduleNow).find(
         (game) => String(game.id) === String(selectedFootballGameId)
-      ) || null,
-    [footballGames, scheduleNow, selectedFootballGameId]
+      ) || (!["choose-team", "choose-game"].includes(activeScreen) ? activeTrip?.game : null) || null,
+    [footballGames, scheduleNow, selectedFootballGameId, activeTrip?.game, activeScreen]
   );
   
 
@@ -813,8 +888,6 @@ function App() {
   useEffect(() => {
     if (activeTrip?.id) {
       fetchStops(activeTrip.id);
-    } else {
-      setStops([]);
     }
   }, [activeTrip?.id, fetchStops]);
 
@@ -1160,6 +1233,7 @@ function App() {
           venueId: selectedFootballGame.venueId,
           notes: [selectedFootballGame.eventName, gameDate, normalizedVenueName].filter(Boolean).join(" · "),
           isPreview: true,
+          game: selectedFootballGame,
         };
 
         journeyAnalytics.beginRoute(previewTrip, "football");
@@ -1203,6 +1277,7 @@ function App() {
           venueId: selectedFootballGame.venueId,
           notes: [selectedFootballGame.eventName, gameDate, normalizedVenueName].filter(Boolean).join(" · "),
           isPreview: true,
+          game: selectedFootballGame,
         };
 
         journeyAnalytics.beginRoute(previewTrip, "football");
@@ -1259,6 +1334,11 @@ function App() {
 
     try {
       const coords = await geocodePlace(name);
+      if (activeTrip.isPreview) {
+        setStops(current => [...current, { id: `guest-${Date.now()}`, name, ...coords, location_type: stopType, notes: n, description: stopTrivia.trim(), order_index: current.length, is_route_stop: true, isGuestStop: true }]);
+        setStopName(""); setStopNotes(""); setStopTrivia("");
+        return;
+      }
 
       const res = await authFetch(
         `${API_BASE_URL}/trips/${activeTrip.id}/stops`,
@@ -1331,7 +1411,7 @@ function App() {
       return;
     }
 
-    if (!auth) {
+    if (activeTrip.isPreview || !auth) {
       setStops((currentStops) => [
         ...currentStops,
         {
@@ -1396,7 +1476,12 @@ function App() {
   }
 
   async function setStopRouteStatus(id, isRouteStop) {
-    if (!activeTrip || !auth?.token) return;
+    if (!activeTrip) return;
+    if (activeTrip.isPreview) {
+      setStops(current => current.map(stop => stop.id === id ? { ...stop, is_route_stop: isRouteStop } : stop));
+      return;
+    }
+    if (!auth?.token) return;
 
     try {
       const res = await authFetch(
@@ -1426,6 +1511,17 @@ function App() {
 
   async function moveStop(id, direction) {
     if (!activeTrip) return;
+    if (activeTrip.isPreview) {
+      setStops(current => {
+        const ordered = [...current].sort((a, b) => a.order_index - b.order_index);
+        const index = ordered.findIndex(stop => stop.id === id);
+        const target = index + (direction === "up" ? -1 : 1);
+        if (index < 0 || target < 0 || target >= ordered.length) return current;
+        [ordered[index], ordered[target]] = [ordered[target], ordered[index]];
+        return ordered.map((stop, order_index) => ({ ...stop, order_index }));
+      });
+      return;
+    }
 
     try {
       const res = await authFetch(
@@ -1452,6 +1548,10 @@ function App() {
   }
 
   async function deleteStop(id) {
+    if (activeTrip?.isPreview) {
+      setStops(current => current.filter(stop => stop.id !== id));
+      return;
+    }
     try {
       const res = await authFetch(
         `${API_BASE_URL}/stops/${id}`,
@@ -1600,9 +1700,12 @@ function App() {
   function handleLogout() {
     localStorage.removeItem(AUTH_STORAGE_KEY);
     setAuth(null);
-    setTrips([]);
-    setStops([]);
+    const draft = readGuestTrip(localStorage);
+    setTrips(draft ? [draft.trip] : []);
+    setStops(draft?.stops || []);
     setActiveTripId(null);
+    setSelectedFootballTeam(""); setSelectedFootballGameId(""); setFootballGames([]);
+    setDailyDriveHours(draft?.dailyDriveHours || "8");
     setAuthPassword("");
     setAuthError("");
   }
@@ -1705,16 +1808,28 @@ function App() {
       ) : null}
 
       {activeScreen === "destinations" ? <DestinationBrowser onHome={() => navigateTo("home")} /> : null}
+      {linkMessage ? <div role="status" className="release-notice"><p>{linkMessage}</p><button type="button" className="ghost-button" onClick={() => navigateTo("home")}>Return home</button></div> : null}
       <HomeScreen active={activeScreen === "home"}>
       <HomeExperience
         accountLabel={
           auth
             ? `Account: ${auth.user?.username || auth.user?.email}`
-            : "Sign in to save your trips"
+            : "Sign in for account-saved trips"
         }
         onChooseTeam={() => navigateTo("choose-team")}
         onBrowseDestinations={() => navigateTo("destinations")}
         onViewSampleTrip={handleViewSampleTrip}
+        onOpenSample={openSampleTrip}
+        guestTrip={guestDraft?.trip}
+        onResumeGuest={() => {
+          const draft = guestDraft;
+          if (!draft) return;
+          setTrips(current => [...current.filter(trip => !trip.isPreview), draft.trip]);
+          setStops(draft.stops); setDailyDriveHours(draft.dailyDriveHours);
+          setSelectedFootballTeam(""); setSelectedFootballGameId(""); setFootballGames([]);
+          setActiveTripId(null); navigateTo("trip-hq");
+        }}
+        onDiscardGuest={discardGuestTrip}
       >
         <div className="panel account-panel">
           <h2 className="panel-title">
@@ -1915,6 +2030,7 @@ function App() {
               dailyDriveHours={dailyDriveHours}
               error={footballError}
               games={upcomingFootballGames}
+              scheduleGames={footballGames}
               loading={footballLoading}
               onBack={() => navigateTo("choose-team")}
               onBrowseDestinations={() => navigateTo("destinations")}
@@ -2436,6 +2552,8 @@ function App() {
           tripStats={tripStats}
         >
           <BowlDestinationGuide destination={bowlDestination} bowlEvent={postseason} compact />
+        <TripSharing key={`${activeTrip.id}-${activeTrip.title || activeTrip.name}`} trip={{ ...activeTrip, game: selectedFootballGame }} stops={stops} dailyDriveHours={dailyDriveHours} recoveryMessage={activeTrip.isSample ? "Explore this example, or choose your team to plan a specific game. Your own guest draft stays saved." : recoveryMessage} />
+        <DestinationWeather key={`hq-${destinationVenueId}`} venueId={destinationVenueId} apiBaseUrl={API_BASE_URL} />
         <DestinationPartnerDiscovery
           venueId={destinationVenueId}
           placement="trip_hq"
@@ -2484,7 +2602,7 @@ function App() {
           ) : (
             <div className="trip-details-panel">
               <p>
-                <strong>Name:</strong> {activeTrip.name}
+                <strong>Name:</strong> {activeTrip.name || activeTrip.title}
               </p>
 
               <p>
@@ -2514,7 +2632,7 @@ function App() {
 
               <button
                 className="ghost-button"
-                style={{ display: auth ? undefined : "none" }}
+                style={{ display: auth && !activeTrip.isPreview ? undefined : "none" }}
                 onClick={() => deleteTrip(activeTrip.id)}
               >
                 Delete Trip
@@ -2526,7 +2644,6 @@ function App() {
 
           <div
             className="trip-stops-section"
-            style={{ display: auth ? undefined : "none" }}
           >
             <div className="section-heading-row compact-heading-row">
               <div>
@@ -2912,6 +3029,7 @@ function App() {
                 </GameWeekendScreen>
 
           <GameDayScreen active={activeScreen === "game-day"}>
+          <DestinationWeather key={`day-${destinationVenueId}`} venueId={destinationVenueId} apiBaseUrl={API_BASE_URL} />
           <StadiumFeature venueId={destinationVenueId} variant="day" />
           <div className="panel destination-panel">
             <div className="game-day-guide-panel">
@@ -3507,6 +3625,16 @@ displayDestination ||
                 support requests, and operate the website.
               </p>
 
+              <h3>Guest Trips and Shared Links</h3>
+              <p>
+                Your latest guest trip and its stops are saved in this browser.
+                Clearing browser storage removes that draft. Shared trip links
+                contain the starting city you enter, the destination, game
+                details, and any places you choose to include. Anyone with the
+                link can open a copy. Private notes and account information
+                are excluded from shared links.
+              </p>
+
               <h3>Third-Party Services</h3>
               <p>
                 Kickoff Miles relies on third-party services to provide maps,
@@ -3516,9 +3644,9 @@ displayDestination ||
 
               <h3>Advertising and Affiliate Relationships</h3>
               <p>
-                Kickoff Miles may in the future display advertising, sponsored
-                listings, or affiliate links. This policy may be updated if
-                those services are added.
+                Kickoff Miles displays sponsored placements, which are labeled
+                where they appear. We may record interactions with partner
+                placements in this browser to understand how they are used.
               </p>
 
               <h3>Data Security</h3>

@@ -1,0 +1,1 @@
+export const SAMPLE_TRIP = { id: null, title: "Chicago to Tuscaloosa · Sample trip", start: "Chicago, IL", end: "Saban Field at Bryant-Denny Stadium, Tuscaloosa, AL", venueId: "3657", isPreview: true, isSample: true, notes: "An example road trip, without a selected game. Choose your team to plan a specific matchup." };

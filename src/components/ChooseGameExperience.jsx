@@ -1,5 +1,6 @@
 import { getGameTeams, formatGameMatchup, gameDestinationLabel, isCollegeFootballPlayoff, playoffRoundLabel } from "../lib/footballSchedule.js";
 import { formatGameDate } from "../lib/formatters.js";
+import TeamSchedule from "./TeamSchedule.jsx";
 
 function TeamMark({ team }) {
   const logo = team?.logos?.[0];
@@ -20,6 +21,7 @@ export default function ChooseGameExperience({
   dailyDriveHours,
   error,
   games,
+  scheduleGames,
   loading,
   onBack,
   onBrowseDestinations,
@@ -195,7 +197,7 @@ export default function ChooseGameExperience({
 
           {!authenticated ? (
             <p className="game-trip-guest-note">
-              No account needed to plan. Sign in when you want to save your trip.
+              No account needed. Your guest trip stays on this browser, and you can share a copy with friends.
             </p>
           ) : null}
 
@@ -209,6 +211,7 @@ export default function ChooseGameExperience({
           </button>
         </div>
       ) : null}
+      <TeamSchedule games={scheduleGames || games} team={selectedTeam} season={season} loading={loading} error={error} />
     </section>
   );
 }

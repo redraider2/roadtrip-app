@@ -9,6 +9,10 @@ export default function HomeExperience({
   onChooseTeam,
   onBrowseDestinations,
   onViewSampleTrip,
+  onOpenSample,
+  guestTrip,
+  onResumeGuest,
+  onDiscardGuest,
 }) {
   return (
     <section className="home-experience" aria-labelledby="home-headline">
@@ -24,8 +28,8 @@ export default function HomeExperience({
             </span>
             <span className="home-headline-line">The Road!</span>
           </h1>
-          <p>Kickoff Miles is a college football road trip planner for choosing away games, mapping drives, and finding places to stop.</p>
-          <p>Pick your team, choose a game, and build the road trip.</p>
+          <p>Kickoff Miles is a college football road trip planner. Find routes, places to stay, food stops, and game-day details.</p>
+          <p className="home-no-account">Pick your team. Choose a game. No account needed to start.</p>
 
           <div className="home-actions">
             <button
@@ -39,7 +43,7 @@ export default function HomeExperience({
             <button type="button" className="ghost-button" onClick={onBrowseDestinations}>Explore Destinations</button>
           </div>
           <p className="home-guest-note">
-            No account needed to plan. Sign in when you want to save your trip.
+            Your guest trip stays on this browser. Share a copy with friends.
           </p>
           <button type="button" className="home-sample-link" onClick={onViewSampleTrip}>
             See a sample trip <span aria-hidden="true">↓</span>
@@ -47,7 +51,11 @@ export default function HomeExperience({
         </div>
       </div>
 
-      <SampleTrip onChooseTeam={onChooseTeam} onBrowseDestinations={onBrowseDestinations} />
+      {guestTrip ? <section className="home-resume" aria-label="Continue your guest trip">
+        <div><span className="section-kicker">SAVED ON THIS BROWSER</span><h2>{guestTrip.title || guestTrip.name}</h2><p>{guestTrip.start} → {guestTrip.end}</p></div>
+        <div className="home-resume-actions"><button type="button" className="primary-button" onClick={onResumeGuest}>Continue your trip →</button><button type="button" className="ghost-button" onClick={onDiscardGuest}>Discard guest trip</button></div>
+      </section> : null}
+      <SampleTrip onOpen={onOpenSample} onChooseTeam={onChooseTeam} onBrowseDestinations={onBrowseDestinations} />
       <HomeFaq />
       <PlanningInformationLinks />
 

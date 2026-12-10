@@ -16,7 +16,8 @@
     "deploy": "gh-pages -d dist",
     "test:partners:browser": "node --test tests/browser/destinationPartners.test.mjs",
     "test:analytics:browser": "node tests/browser/journeyAnalytics.test.mjs",
-    "postinstall": "node scripts/build-blog-runtime.mjs"
+    "postinstall": "node scripts/build-blog-runtime.mjs",
+    "test:release:browser": "node --test tests/browser/firstRelease.test.mjs"
   },
   "dependencies": {
     "@heycatch/sdk": "latest",
