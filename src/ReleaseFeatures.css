@@ -34,6 +34,19 @@
 .weather-temperature { font-size: 2rem; margin-right: 8px; }
 .team-schedule { margin-top: 32px; }
 .team-schedule summary { cursor: pointer; font-weight: 750; min-height: 44px; align-content: center; }
+.choose-game-experience > .team-schedule { margin: 20px 0 28px; border-left: 5px solid #a8342d; }
+.team-schedule summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; list-style: none; }
+.team-schedule summary::-webkit-details-marker { display: none; }
+.team-schedule-label { display: grid; gap: 4px; }
+.team-schedule-label strong { font-size: 1.15rem; }
+.team-schedule-label > span { font-size: .85rem; font-weight: 450; }
+.team-schedule-action { padding: 12px 16px; background: #a8342d; color: #fff; border-radius: 8px; text-align: center; font-size: .9rem; }
+.team-schedule summary:focus-visible { outline: 2px solid #326250; outline-offset: 5px; }
+.team-schedule .schedule-hide, .team-schedule[open] .schedule-show { display: none; }
+.team-schedule[open] .schedule-hide { display: inline; }
+.destination-weather-heading { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.4; color: #fff8e9; }
+.destination-weather-heading > span { font-weight: 450; }
+.trip-hq-hero > .destination-weather { margin: 24px 0 0; text-align: left; }
 .schedule-table-wrap { overflow-x: auto; }
 .team-schedule table { width: 100%; border-collapse: collapse; font-size: .9rem; text-align: left; }
 .team-schedule caption { text-align: left; padding: 12px 0; font-weight: 700; }
@@ -66,6 +79,9 @@ html:root .destination-weather button.ghost-button { color: #fff8e9; border-colo
   .trip-sharing, .destination-weather, .team-schedule { padding: 16px; }
   .share-link-result { grid-template-columns: minmax(0, 1fr); }
   .team-schedule td, .team-schedule th { padding: 12px 7px; font-size: .8rem; }
+  .team-schedule summary { align-items: stretch; flex-direction: column; gap: 12px; }
+  .team-schedule-action { min-height: 44px; }
+  .trip-hq-hero > .destination-weather { padding: 16px; }
   .trip-stops-section .trip-form { align-items: stretch; }
   .trip-stops-section .trip-input { flex: 0 0 auto; width: 100%; min-width: 0; min-height: 44px; }
 }

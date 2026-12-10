@@ -2540,6 +2540,7 @@ function App() {
         <TripHqScreen active>
         <TripHqExperience
           game={selectedFootballGame}
+          destinationWeather={<DestinationWeather key={`hq-${destinationVenueId}`} venueId={destinationVenueId} apiBaseUrl={API_BASE_URL} />}
           hasDrive={hasRoute}
           hasGameWeekend={hasGameWeekend}
           hasRoute={hasRoute}
@@ -2553,7 +2554,6 @@ function App() {
         >
           <BowlDestinationGuide destination={bowlDestination} bowlEvent={postseason} compact />
         <TripSharing key={`${activeTrip.id}-${activeTrip.title || activeTrip.name}`} trip={{ ...activeTrip, game: selectedFootballGame }} stops={stops} dailyDriveHours={dailyDriveHours} recoveryMessage={activeTrip.isSample ? "Explore this example, or choose your team to plan a specific game. Your own guest draft stays saved." : recoveryMessage} />
-        <DestinationWeather key={`hq-${destinationVenueId}`} venueId={destinationVenueId} apiBaseUrl={API_BASE_URL} />
         <DestinationPartnerDiscovery
           venueId={destinationVenueId}
           placement="trip_hq"

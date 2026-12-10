@@ -58,6 +58,8 @@ export default function ChooseGameExperience({
         </div>
       </div>
 
+      <TeamSchedule games={scheduleGames || games} team={selectedTeam} season={season} loading={loading} error={error} />
+
       <div className="choose-game-heading">
         <span className="choose-game-kicker">Where are we going?</span>
         <h1 id="choose-game-title">Choose Your Game</h1>
@@ -211,7 +213,6 @@ export default function ChooseGameExperience({
           </button>
         </div>
       ) : null}
-      <TeamSchedule games={scheduleGames || games} team={selectedTeam} season={season} loading={loading} error={error} />
     </section>
   );
 }

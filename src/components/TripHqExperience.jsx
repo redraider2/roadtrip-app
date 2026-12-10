@@ -2,6 +2,7 @@ import { formatGameDate } from "../lib/formatters.js";
 
 export default function TripHqExperience({
   children,
+  destinationWeather,
   game,
   hasDrive,
   hasGameWeekend,
@@ -33,6 +34,8 @@ export default function TripHqExperience({
             {formatGameDate(game.startDate, game.startTimeTBD)}
           </p>
         ) : null}
+
+        {destinationWeather}
 
         <div className="trip-hq-journey">
           <div>

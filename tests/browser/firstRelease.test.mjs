@@ -45,6 +45,12 @@ for (const width of [1280, 390, 320]) {
       await page.screenshot({ path: `outputs/first-release/home-${width}.png`, fullPage: true });
       await page.getByRole('button', { name: 'Choose Your Team' }).click();
       await page.getByRole('button', { name: /Texas Longhorns/ }).click();
+      await expect(page.locator('.team-schedule summary')).toBeInViewport();
+      await expect(page.locator('.team-schedule summary')).toContainText('View schedule');
+      const scheduleBox = await page.locator('.team-schedule').boundingBox();
+      const pickerHeadingBox = await page.locator('.choose-game-heading').boundingBox();
+      assert.ok(scheduleBox.y < pickerHeadingBox.y, 'schedule access appears before game selection');
+      await page.screenshot({ path: `outputs/first-release/schedule-picker-${width}.png`, fullPage: true });
       await page.locator('.team-schedule summary').click();
       await expect(page.getByRole('cell', { name: 'W 24–0 · Final' })).toBeVisible();
       await page.getByRole('button', { name: /Choose this game/ }).click();
@@ -52,6 +58,10 @@ for (const width of [1280, 390, 320]) {
       await page.getByRole('button', { name: 'Plan My Road Trip' }).click();
       await expect(page.getByRole('heading', { name: 'Texas @ Alabama' })).toBeVisible();
       await expect(page.locator('.destination-weather')).toContainText('0°F');
+      await expect(page.locator('.destination-weather-heading')).toBeInViewport();
+      const weatherBox = await page.locator('.destination-weather').boundingBox();
+      const gatewaysBox = await page.locator('.trip-hq-gateways').boundingBox();
+      assert.ok(weatherBox.y < gatewaysBox.y, 'destination weather appears before planning navigation');
       await page.getByPlaceholder('Stop name (e.g., Dallas, TX)').fill('Memphis, TN');
       await page.getByPlaceholder('Notes (optional)').first().fill('PRIVATE STOP NOTE');
       await page.getByRole('button', { name: 'Add Stop', exact: true }).click();

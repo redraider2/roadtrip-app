@@ -29,7 +29,7 @@ export default function DestinationWeather({ venueId, apiBaseUrl }) {
   const current = state.venueId === venueId ? state : { loading: true };
   const stale = current.weather && Date.now() - Date.parse(current.weather.observedAt) > 2 * 60 * 60_000;
   return <aside className="destination-weather" aria-label="Current destination weather" aria-live="polite">
-    <div><span className="section-kicker">AT THE DESTINATION NOW{current.city ? ` · ${current.city}` : ""}</span>
+    <div><h2 className="destination-weather-heading">Destination weather{current.city ? <span> · {current.city}</span> : null}</h2>
       {current.loading ? <p>Checking current weather…</p> : current.error || stale ? <><p>Current weather is unavailable.</p><button className="ghost-button" type="button" onClick={() => setRefresh(value => value + 1)}>Try again</button></> : <>
         <p><strong className="weather-temperature">{current.weather.temperatureF}°F</strong> {current.weather.description}</p>
         <small>Nearby station: {current.weather.station} · Observed {new Date(current.weather.observedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" })}</small>
